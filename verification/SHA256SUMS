@@ -9,3 +9,6 @@ aa58aabfdc0dfc08902deac90c66a09e41b3954dd84267baff2228fae169e68f  out-gemini-nex
 af19c6afd7e2f730fd3a69ef1bbd76be4dbc3313e65970b21330252edfb815a2  out-gemini2-next/.config
 cdbcc5aabee63061c8f42db78c84807ede36e98c094cede670ab24132ad22c7f  out-gemini2-next/u-boot.bin
 4306b4597af68ca03c7a7570836bfe7b19133f85b8101dc67395a44c9357326c  out-gemini-next/arch/arm/dts/mt6797-gemini-pda.dtb
+e778631ca8057078dec71109a190e13d68cca993745554d251acff37b34d29ba  out-acm/.config
+d555d8d3ab1328284ab2050f845dd604284de0d336aea43254c4c1563422248d  out-acm/u-boot-nodtb.bin
+f0fe3534d410e50040068ec3104d9ae6ed343f92fd4391525fb9cb35968a05f9  out-acm/u-boot.dtb

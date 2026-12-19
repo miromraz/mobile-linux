@@ -10,7 +10,7 @@ This index tracks the source trees behind three mobile Linux ports. Start here t
 | --- | --- | --- |
 | Planet Computers Gemini PDA · MT6797 | [dc2865fe](https://github.com/miromraz/u-boot/tree/dc2865fe38277fd71450769bc0115bb66cba12f4) | Both stages together, LK memory reservations, eMMC, USB, keyboard and rollback. Never mix stage versions with different RTC encodings. |
 | Samsung Galaxy A52 4G · SM-A525F · a52q | [3f7d88c0](https://github.com/miromraz/u-boot/tree/3f7d88c0085df7bd1a81b0f8d4a8047f06d08798) | ABL handoff, UFS, pinctrl, watchdog takeover and EFI from the dedicated Linux partition. The recovery entry assumes a custom layout. |
-| Google Pixel 4a · sunfish | [95ee5b06](https://github.com/miromraz/u-boot/tree/95ee5b067c96d5209bc511b8694eb3a0e55df73e) | RAM boot with and without a USB host, ACM to UMS and fastboot transitions, watchdog and Linux EFI boot. The Android menu requires a separately installed slot helper. |
+| Google Pixel 4a · sunfish | [6998f479](https://github.com/miromraz/u-boot/tree/6998f4795a352eead79f8a4fb26a91be6e37363b) | RAM boot with and without a USB host, ACM to UMS and fastboot transitions, watchdog and Linux EFI boot. The Android menu requires a separately installed slot helper. |
 
 All three builds use [U-Boot next at b322dc67](https://github.com/u-boot/u-boot/commit/b322dc679d72bbfb5c7fb2690ef198c880054a66). Earlier ports also compiled on [main at 901903cd](https://github.com/u-boot/u-boot/commit/901903cd41243df6d3c0a724cfe50d504e87ec3b). The trees differ, especially in MediaTek I²C and fastboot. See [build instructions and results](verification/README.md).
 
@@ -24,18 +24,18 @@ The [kernel repository](https://github.com/miromraz/linux) contains multiple gen
 | --- | --- | --- |
 | Gemini PDA | `7.1.3-mt6797-next75` | [next75 source](https://github.com/miromraz/linux/tree/d8129aa8de8c43bf5c98d99f645a5bbb6df934ed) |
 | Galaxy A52 4G | `7.3.0-rc5-sm7125-n10` | [n10 source](https://github.com/miromraz/linux/tree/3fd252ea85cc9fdb126367d64ae740c40f4e0c78) and [bring-up notes](https://github.com/miromraz/a52q-linux) |
-| Pixel 4a | `7.2.8-sm7150-sunfish-integ5c` | [Audio changes on the earlier public base](https://github.com/miromraz/linux/tree/9c553ca1bce34972a19b331c616c7393a3c0204b), [Mobian port](https://github.com/miromraz/mobian-pixel4a-port) and [Hey Tux](https://github.com/miromraz/heytux) |
+| Pixel 4a | `7.2.8-sm7150-sunfish-integ5g` | [Audio changes on the earlier public base](https://github.com/miromraz/linux/tree/9c553ca1bce34972a19b331c616c7393a3c0204b), [Mobian port](https://github.com/miromraz/mobian-pixel4a-port) and [Hey Tux](https://github.com/miromraz/heytux) |
 
 The Gemini and A52 branches preserve the source histories associated with the running builds. The A52 tree matches the recorded build tree. These development histories include automated commits and require authorship and sign-off review before upstream submission.
 
-The Pixel branch contains the six audio patches from integ5c applied to the [earlier public base](https://github.com/miromraz/linux/commit/56319b1e6c12cecd49de033852b0e0f15fccb1f3). Independent patch application produced identical file hashes. This combination has not been built or booted. The rest of the Pixel kernel series, including experimental camera work, and the current distribution recipes and userspace changes remain under review.
+The Pixel audio branch contains six patches from the earlier integ5c build applied to the [earlier public base](https://github.com/miromraz/linux/commit/56319b1e6c12cecd49de033852b0e0f15fccb1f3). Independent patch application produced identical file hashes. This combination has not been built or booted. The rest of the Pixel kernel series, including experimental camera work, and the current distribution recipes and userspace changes remain under review.
 
 This index distributes no firmware, backups, calibration data or device images.
 
 ## Upstream review
 
 * [Block mapping documentation fix](https://github.com/miromraz/u-boot/commit/554e799ad8c) reproduces independently in sandbox. It needs author review and sign-off before submission.
-* Review USB ACM controller cleanup separately from the optional connection timeout. Keep menu policy and partition layouts in the device branches.
+* The [USB ACM series](https://github.com/miromraz/u-boot/tree/topic/usb-acm-console) separates controller cleanup from the optional connection timeout. The [host reproducer](verification/test-acm.py) covers cancellation and retry. Keep menu policy and partition layouts in the device branches.
 * Keep the temporary Qualcomm device trees separate until the corresponding Linux descriptions reach U-Boot through its devicetree sync. The A52 uses the upstream SC7180 drivers. The Pixel uses the existing Google Pixel image-offset fragment.
 * Split Gemini into driver and board changes before submitting. Review shared MMC, display and USB changes for effects on other boards. The paired boot policy is device-specific.
 

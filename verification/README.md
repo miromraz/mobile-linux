@@ -54,3 +54,17 @@ blkmap map sq 1 1 linear blkmap 0 0x${squashblk}
 ```
 
 The variable held `1a`. The first mapping reported backing block 0x1 and the second reported the intended 0x1a. The existing `ut dm cmd_blkmap` sandbox test passed. The [documentation patch](https://github.com/miromraz/u-boot/tree/topic/blkmap-doc) uses the explicit prefix and leaves decimal parsing unchanged. Its checkpatch run with sign-off checking disabled had zero errors, warnings or checks.
+
+## Pixel USB console review
+
+The [revised Pixel candidate](https://github.com/miromraz/u-boot/tree/6998f4795a352eead79f8a4fb26a91be6e37363b) uses the same build command as above. The checksums for this revision use the directory name `out-acm`. The earlier `out-pixel` results and branch-wide style counts refer to [95ee5b06](https://github.com/miromraz/u-boot/tree/95ee5b067c96d5209bc511b8694eb3a0e55df73e). The revised configuration and DTB matched byte for byte. The image header still advertises 0x80000 and the menu sets a three-second USB connection timeout.
+
+On [upstream next](https://github.com/u-boot/u-boot/commit/b322dc679d72bbfb5c7fb2690ef198c880054a66), cancelling before a host connects leaves the console private pointer set. A subsequent start can report success without a connection. [Patch 1](https://github.com/miromraz/u-boot/commit/bd23a831372410c3e968510772f2b115b9779cd8) releases the controller and clears the stale state. [Patch 2](https://github.com/miromraz/u-boot/commit/5a5f6b878de11bb97a7d87978e79642e273f7aa1) adds an optional timeout. Both revisions cross-compiled with the generic Qualcomm phone configuration and passed checkpatch with sign-off checking disabled.
+
+Run the following against each checkout on a host with Python 3 and a C compiler supporting AddressSanitizer and UndefinedBehaviorSanitizer.
+
+```sh
+python3 verification/test-acm.py /path/to/u-boot/drivers/usb/gadget/f_acm.c
+```
+
+The test extracts the stdio start and stop routines and simulates registration, polling and controller ownership. The upstream control failed the assertion immediately after cancellation. Both patched revisions and the integrated handset candidate passed. Coverage includes error returns, repeated starts and stops, legacy and driver-model handles, and, where supported, timeout and retry. The test does not exercise the real USB stack. Actual host disconnects, UMS and fastboot handover still require a physical device.
