@@ -1,6 +1,6 @@
 # What booted in QEMU on 19 December 2026
 
-All three development kernels ran a small init program on QEMU's ARM64 virt machine. The phones still run [their previous kernels](../README.md). Keep those builds for recovery. The test images use device patches on top of [Linux 7.4-rc7](https://github.com/torvalds/linux/commit/a7074f67f842e58e67310f62c9c6cf7f575798ec). The full patch sets and images for this experiment are not published.
+All three development kernels ran a test program from an ext4 root disk on QEMU's ARM64 virt machine. The phones still run [their previous kernels](../README.md). Keep those builds for recovery. The test images use device patches on top of [Linux 7.4-rc7](https://github.com/torvalds/linux/commit/a7074f67f842e58e67310f62c9c6cf7f575798ec). The full patch sets and images for this experiment are not published.
 
 | Device | Kernel that reached PID 1 | Boot selection in the virtual machine |
 | --- | --- | --- |
@@ -12,9 +12,11 @@ All three development kernels ran a small init program on QEMU's ARM64 virt mach
 
 The A52 and Pixel keep an EFI System Partition inside a second partition table. The QEMU build used the same U-Boot commands to map the outer `linux` partition on a virtual SCSI disk. The tests used each phone's copy of systemd-boot and a disposable EFI variable file. A small EFI program printed its path and boot arguments. In both cases the one-shot request disappeared before the next start. On the Pixel, both entries passed the same 815 bytes of options. Those options select the intended BengalOS system.
 
-A separate run tested the kernel payloads. The unmodified phone images gave no usable Linux console in the VM. Replacing the device tree and initramfs and passing a serial console on the command line let both kernels start. The embedded Linux binaries stayed byte-for-byte identical.
+The original phone images gave no usable Linux console in QEMU. In the next test we replaced only the device tree in each EFI image. We compared the kernel, initial ramdisk and embedded command line byte for byte with the originals. A separate boot entry supplied a serial console and selected the virtual root disk. Both one-shot requests cleared. On each run systemd started from the phone's initial ramdisk, mounted the disk and handed control to its test program. The disk contained no BengalOS installation.
 
-For Gemini, U-Boot read the compressed kernels from an ext4 filesystem. The test supplied the label chosen by the boot policy for counts 1 and 2. Both the development kernel and next75 reached userspace. This bypasses the physical RTC, watchdog and the handoff between the two installed bootloader stages.
+For Gemini, U-Boot read the compressed kernels from an ext4 filesystem. The test supplied the label chosen by the boot policy for counts 1 and 2. Both the development kernel and next75 mounted the same disk as root and ran the test program without an initial ramdisk. This bypasses the physical RTC, watchdog and the handoff between the two installed bootloader stages.
+
+The [standalone test](https://github.com/miromraz/mobile-linux-tools/tree/main/arm64-boot) boots a raw kernel directly. It covers the disk handoff and skips the firmware and menu tests described above.
 
 None of these runs proves that an unattended phone will restart after an early hang. The virtual machine also cannot check the phone's USB recovery link, display, charging or radios.
 
