@@ -22,11 +22,15 @@ The [kernel repository](https://github.com/miromraz/linux) contains multiple gen
 
 | Device | Running kernel | Public material |
 | --- | --- | --- |
-| Gemini PDA | `7.1.3-mt6797-next75` | [Earlier integration](https://github.com/miromraz/linux/tree/integ/next42-candidate) |
-| Galaxy A52 4G | `7.3.0-rc5-sm7125-n10` | [Kernel base](https://github.com/miromraz/linux/tree/obs/a52q-integ) and [bring-up notes](https://github.com/miromraz/a52q-linux) |
-| Pixel 4a | `7.2.8-sm7150-sunfish-integ5c` | [Earlier integration](https://github.com/miromraz/linux/tree/integration/sunfish-voice-modem-v7.2.8), [Mobian port](https://github.com/miromraz/mobian-pixel4a-port) and [Hey Tux](https://github.com/miromraz/heytux) |
+| Gemini PDA | `7.1.3-mt6797-next75` | [next75 source](https://github.com/miromraz/linux/tree/d8129aa8de8c43bf5c98d99f645a5bbb6df934ed) |
+| Galaxy A52 4G | `7.3.0-rc5-sm7125-n10` | [n10 source](https://github.com/miromraz/linux/tree/3fd252ea85cc9fdb126367d64ae740c40f4e0c78) and [bring-up notes](https://github.com/miromraz/a52q-linux) |
+| Pixel 4a | `7.2.8-sm7150-sunfish-integ5c` | [Audio changes on the earlier public base](https://github.com/miromraz/linux/tree/9c553ca1bce34972a19b331c616c7393a3c0204b), [Mobian port](https://github.com/miromraz/mobian-pixel4a-port) and [Hey Tux](https://github.com/miromraz/heytux) |
 
-Matching kernel sources, distribution recipes and userspace changes for the current devices are still being reconciled with these earlier repositories. This index distributes no firmware, backups, calibration data or device images.
+The Gemini and A52 branches preserve the source histories associated with the running builds. The A52 tree matches the recorded build tree. These development histories include automated commits and require authorship and sign-off review before upstream submission.
+
+The Pixel branch contains the six audio patches from integ5c applied to the [earlier public base](https://github.com/miromraz/linux/commit/56319b1e6c12cecd49de033852b0e0f15fccb1f3). Independent patch application produced identical file hashes. This combination has not been built or booted. The rest of the Pixel kernel series, including experimental camera work, and the current distribution recipes and userspace changes remain under review.
+
+This index distributes no firmware, backups, calibration data or device images.
 
 ## Upstream review
 
