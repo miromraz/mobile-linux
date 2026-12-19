@@ -1,0 +1,11 @@
+c148d5fb07aaf85abd4db4918cd4fda85bc36d15c1a67bbe8908c2f5f1a22a1a  out-a52/.config
+30137f77b54a1d15284109abac6dd931edd6f2ebb7b3a1ee9c6d3a7c75c9e734  out-a52/u-boot-nodtb.bin
+264c46309c30b44a6448f8e53c9e503c736f3d450f480f4232c54b56a6eb8bb3  out-a52/u-boot.dtb
+e778631ca8057078dec71109a190e13d68cca993745554d251acff37b34d29ba  out-pixel/.config
+97e0b246e2f41d7fedb9df9ac07524160255019b6aa2e1933030d8ce3cc17219  out-pixel/u-boot-nodtb.bin
+f0fe3534d410e50040068ec3104d9ae6ed343f92fd4391525fb9cb35968a05f9  out-pixel/u-boot.dtb
+853b22b4d1683c0bb67e11ca9c830233ddd1361b39db192f57c01e0aa9a1ab2b  out-gemini-next/.config
+aa58aabfdc0dfc08902deac90c66a09e41b3954dd84267baff2228fae169e68f  out-gemini-next/u-boot.bin
+af19c6afd7e2f730fd3a69ef1bbd76be4dbc3313e65970b21330252edfb815a2  out-gemini2-next/.config
+cdbcc5aabee63061c8f42db78c84807ede36e98c094cede670ab24132ad22c7f  out-gemini2-next/u-boot.bin
+4306b4597af68ca03c7a7570836bfe7b19133f85b8101dc67395a44c9357326c  out-gemini-next/arch/arm/dts/mt6797-gemini-pda.dtb
