@@ -22,16 +22,17 @@ On both builds the DTB model matched the device. The arm64 header in `u-boot-nod
 
 ```sh
 export CROSS_COMPILE=aarch64-linux-gnu-
-make O=out-gemini-next gemini-pda_defconfig
-make O=out-gemini-next -j4
-make O=out-gemini-next DEVICE_TREE=mt6797-gemini-pda dtbs
-make O=out-gemini2-next gemini-pda_defconfig
-scripts/config --file out-gemini2-next/.config --disable GEMINI_CHAINLOAD
-make O=out-gemini2-next olddefconfig
-make O=out-gemini2-next -j4
+make O=out-shared1 gemini-pda_defconfig
+make O=out-shared1 -j4
+make O=out-shared1 DEVICE_TREE=mt6797-gemini-pda dtbs
+make O=out-shared2 gemini-pda_defconfig
+scripts/config --file out-shared2/.config --disable GEMINI_CHAINLOAD
+make O=out-shared2 olddefconfig
+make O=out-shared2 -j4
+make O=out-shared2 DEVICE_TREE=mt6797-gemini-pda dtbs
 ```
 
-Both raw stages built. The explicitly generated control DTB matched the prior downstream candidate. Host checks passed for bootcount, one-shot selection, usable RAM top and reserved memory. A stubbed fastboot test exercised both flash and erase hooks on 15 partition inputs each. This does not test the USB transport or an actual write.
+Both raw stages built. Each configuration matched its counterpart from [dc2865fe](https://github.com/miromraz/u-boot/tree/dc2865fe38277fd71450769bc0115bb66cba12f4). Both control DTBs matched the earlier stage-one DTB. See [shared fixes and sandbox results](shared-fixes.md). Host checks passed for bootcount, one-shot selection, usable RAM top and reserved memory. A stubbed fastboot test exercised both flash and erase hooks on 15 partition inputs each. This does not test the USB transport or an actual write.
 
 ## Review evidence
 

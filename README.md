@@ -8,7 +8,7 @@ This index tracks the source trees behind three mobile Linux ports. Start here t
 
 | Device | Candidate on U-Boot next | What still needs a hardware test |
 | --- | --- | --- |
-| Planet Computers Gemini PDA · MT6797 | [dc2865fe](https://github.com/miromraz/u-boot/tree/dc2865fe38277fd71450769bc0115bb66cba12f4) | Both stages together, LK memory reservations, eMMC, USB, keyboard and rollback. Never mix stage versions with different RTC encodings. |
+| Planet Computers Gemini PDA · MT6797 | [cd8971e8](https://github.com/miromraz/u-boot/tree/cd8971e835607c1971eebb20c5a50bf02fb37e4a) | Both stages together, LK memory reservations, eMMC, USB, keyboard and rollback. Never mix stage versions with different RTC encodings. |
 | Samsung Galaxy A52 4G · SM-A525F · a52q | [3f7d88c0](https://github.com/miromraz/u-boot/tree/3f7d88c0085df7bd1a81b0f8d4a8047f06d08798) | ABL handoff, UFS, pinctrl, watchdog takeover and EFI from the dedicated Linux partition. The recovery entry assumes a custom layout. |
 | Google Pixel 4a · sunfish | [6998f479](https://github.com/miromraz/u-boot/tree/6998f4795a352eead79f8a4fb26a91be6e37363b) | RAM boot with and without a USB host, ACM to UMS and fastboot transitions, watchdog and Linux EFI boot. The Android menu requires a separately installed slot helper. |
 
@@ -37,6 +37,6 @@ This index distributes no firmware, backups, calibration data or device images.
 * [Block mapping documentation fix](https://github.com/miromraz/u-boot/commit/554e799ad8c) reproduces independently in sandbox. It needs author review and sign-off before submission.
 * The [USB ACM series](https://github.com/miromraz/u-boot/tree/topic/usb-acm-console) separates controller cleanup from the optional connection timeout. The [host reproducer](verification/test-acm.py) covers cancellation and retry. Keep menu policy and partition layouts in the device branches.
 * Keep the temporary Qualcomm device trees separate until the corresponding Linux descriptions reach U-Boot through its devicetree sync. The A52 uses the upstream SC7180 drivers. The Pixel uses the existing Google Pixel image-offset fragment.
-* Split Gemini into driver and board changes before submitting. Review shared MMC, display and USB changes for effects on other boards. The paired boot policy is device-specific.
+* Review the [three shared fixes and two MT6797 drivers](verification/shared-fixes.md) independently. The MMC driver needs binding review. Keep Gemini USB and board changes separate. The paired boot policy is device-specific.
 
 The development branches combine earlier contributor work with AI-assisted integration. Their commits are review snapshots. No patch series has been sent to maintainers from this review.
