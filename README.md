@@ -2,6 +2,18 @@
 
 This index tracks the source trees behind three mobile Linux ports. Start here to find the tested revision, build instructions and outstanding work for each device.
 
+## Device guides
+
+Start with the exact model. Each guide lists hardware results, open problems and recovery limits. These are development systems. None has a complete, verified public installer yet.
+
+| Device | Tested system | Important limitations |
+| --- | --- | --- |
+| [Samsung Galaxy A52 4G](https://github.com/miromraz/samsung-galaxy-a52-linux) · SM-A525F, a52q | BengalOS with Phosh | GPU faults after resume, unreliable camera startup and USB host issues |
+| [Google Pixel 4a LTE](https://github.com/miromraz/google-pixel-4a-linux) · sunfish | BengalOS with Phosh | Camera restart timeouts and incomplete publication of the current kernel |
+| [Planet Computers Gemini PDA](https://github.com/miromraz/gemini-pda-linux) · MT6797 | Debian | External Wi-Fi driver required, no working cellular service or cameras |
+
+The [packaging inventory](https://github.com/miromraz/bengalos-device-packaging) maps historical OBS outputs to source revisions. The [OBS inspection tool](https://github.com/miromraz/mobile-linux-tools) checks for newer source changes. The three kernel packages reviewed predate the recorded device builds.
+
 ## U-Boot · 19 December 2026
 
 **Experimental source only.** All three candidates cross-compile. None of these revisions has booted on a device. They depend on device-specific storage layouts and boot stages. Do not flash the raw outputs or use them as recovery images.
@@ -23,8 +35,8 @@ The [kernel repository](https://github.com/miromraz/linux) contains multiple gen
 | Device | Running kernel | Public material |
 | --- | --- | --- |
 | Gemini PDA | `7.1.3-mt6797-next75` | [next75 source](https://github.com/miromraz/linux/tree/d8129aa8de8c43bf5c98d99f645a5bbb6df934ed) |
-| Galaxy A52 4G | `7.3.0-rc5-sm7125-n10` | [n10 source](https://github.com/miromraz/linux/tree/3fd252ea85cc9fdb126367d64ae740c40f4e0c78) and [bring-up notes](https://github.com/miromraz/a52q-linux) |
-| Pixel 4a | `7.2.8-sm7150-sunfish-integ5g` | [Audio changes on the earlier public base](https://github.com/miromraz/linux/tree/9c553ca1bce34972a19b331c616c7393a3c0204b), [Mobian port](https://github.com/miromraz/mobian-pixel4a-port) and [Hey Tux](https://github.com/miromraz/heytux) |
+| Galaxy A52 4G | `7.3.0-rc5-sm7125-n10` | [n10 source](https://github.com/miromraz/linux/tree/3fd252ea85cc9fdb126367d64ae740c40f4e0c78) and [bring-up notes](https://github.com/miromraz/samsung-galaxy-a52-linux) |
+| Pixel 4a | `7.2.8-sm7150-sunfish-integ5h` (fallback `integ5g`) | [Audio changes on the earlier public base](https://github.com/miromraz/linux/tree/9c553ca1bce34972a19b331c616c7393a3c0204b), [Mobian port](https://github.com/miromraz/mobian-pixel4a-port) and [Hey Tux](https://github.com/miromraz/heytux) |
 
 The Gemini and A52 branches preserve the source histories associated with the running builds. The A52 tree matches the recorded build tree. These development histories include automated commits and require authorship and sign-off review before upstream submission.
 
