@@ -1,6 +1,8 @@
 # Linux on the Gemini PDA, Galaxy A52 4G and Pixel 4a
 
-This index tracks the source trees behind three mobile Linux ports. Start here to find the tested revision, build instructions and outstanding work for each device.
+The Galaxy A52 and Pixel 4a run BengalOS. The Gemini PDA runs Debian. Each starts Linux through U-Boot after the original bootloader.
+
+All three Linux 7.4-rc7 kernels ran a minimal init program in [the 19 December QEMU tests](verification/arm64-boot.md). The devices still run the [older kernels listed below](#kernel-and-userspace).
 
 ## Device guides
 
