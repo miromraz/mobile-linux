@@ -2,7 +2,7 @@
 
 The Galaxy A52 and Pixel 4a run BengalOS. The Gemini PDA runs Debian. Each starts Linux through U-Boot after the original bootloader.
 
-All three Linux 7.4-rc7 kernels ran a minimal init program in [the 19 December QEMU tests](verification/arm64-boot.md). The devices still run the [older kernels listed below](#kernel-and-userspace).
+On 20 December the Pixel 4a booted Linux 7.4-rc7 from RAM, resumed from one suspend-to-idle cycle and returned to its usual kernel on reboot. The Galaxy A52 booted n10 through a new U-Boot build. The [19 December QEMU results](verification/arm64-boot.md) cover all three ports. See the [default kernels](#kernel-and-userspace) below.
 
 ## Device guides
 
@@ -12,13 +12,13 @@ Start with the exact model. Each guide lists hardware results, open problems and
 | --- | --- | --- |
 | [Samsung Galaxy A52 4G](https://github.com/miromraz/samsung-galaxy-a52-linux) · SM-A525F, a52q | BengalOS with Phosh | GPU faults after resume, unreliable camera startup and USB host issues |
 | [Google Pixel 4a LTE](https://github.com/miromraz/google-pixel-4a-linux) · sunfish | BengalOS with Phosh | Camera restart timeouts and incomplete publication of the current kernel |
-| [Planet Computers Gemini PDA](https://github.com/miromraz/gemini-pda-linux) · MT6797 | Debian | External Wi-Fi driver required, no working cellular service or cameras |
+| [Planet Computers Gemini PDA](https://github.com/miromraz/gemini-pda-linux) · MT6797 | Debian | Wi-Fi driver crash on next75, no working cellular service or cameras |
 
 The [packaging inventory](https://github.com/miromraz/bengalos-device-packaging) maps historical OBS outputs to source revisions. The [OBS inspection tool](https://github.com/miromraz/mobile-linux-tools) checks for newer source changes. The three kernel packages reviewed predate the recorded device builds.
 
-## U-Boot · 19 December 2026
+## U-Boot · 20 December 2026
 
-**Experimental source only.** All three candidates cross-compile. None of these revisions has booted on a device. They depend on device-specific storage layouts and boot stages. Do not flash the raw outputs or use them as recovery images.
+**Experimental source only.** The three public revisions below have been cross-compiled. The A52 and Pixel hardware tests used later development builds based on U-Boot next at `b93210ed5f54`. The Pixel also needed a USB clock fix. The builds assume device-specific storage layouts and boot stages. Do not flash the raw outputs or use them as recovery images.
 
 | Device | Candidate on U-Boot next | What still needs a hardware test |
 | --- | --- | --- |
@@ -32,7 +32,7 @@ The [U-Boot repository](https://github.com/miromraz/u-boot) keeps historical bra
 
 ## Kernel and userspace
 
-The [kernel repository](https://github.com/miromraz/linux) contains multiple generations of work. Its default branch does not represent every device. The running kernel releases recorded on 19 December are listed here so that older public material is easy to distinguish.
+The [kernel repository](https://github.com/miromraz/linux) contains multiple generations of work. These are the defaults verified on 20 December. The Pixel’s temporary 7.4-rc7 boot left its default unchanged.
 
 | Device | Running kernel | Public material |
 | --- | --- | --- |
