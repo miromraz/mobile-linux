@@ -2,7 +2,7 @@
 
 The Galaxy A52 and Pixel 4a run BengalOS. The Gemini PDA runs Debian. Each starts Linux through U-Boot after the original bootloader.
 
-On 21 December all three devices booted Linux 7.4 as their [default kernel](#kernel-and-userspace). The Pixel 4a kept 7.2.8 as its fallback.
+On 21 December all three devices booted Linux 7.4 as their [default kernel](#kernel-and-userspace). The Pixel 4a kept 7.2.8 as its fallback. On the installed 7.4 kernel, both cameras saved full-resolution JPEG and DNG photos and recorded 1080p video. USB and Wi-Fi returned after suspend.
 
 ## Device guides
 
@@ -11,7 +11,7 @@ Start with the exact model. Each guide lists hardware results, open problems and
 | Device | Tested system | Support | Important limitations |
 | --- | --- | --- | --- |
 | [Samsung Galaxy A52 4G](https://github.com/miromraz/samsung-galaxy-a52-linux) · SM-A525F, a52q | BengalOS with Phosh | [All features](https://github.com/miromraz/samsung-galaxy-a52-linux/blob/master/FEATURES.md) · [Stock comparison](https://github.com/miromraz/samsung-galaxy-a52-linux/blob/master/STOCK.md) | Inactive dm-verity, earlier GPU resume faults and USB host issues |
-| [Google Pixel 4a LTE](https://github.com/miromraz/google-pixel-4a-linux) · sunfish | BengalOS with Phosh | [All features](https://github.com/miromraz/google-pixel-4a-linux/blob/main/FEATURES.md) · [Stock comparison](https://github.com/miromraz/google-pixel-4a-linux/blob/main/STOCK.md) | Camera restart timeouts and incomplete publication of the current kernel |
+| [Google Pixel 4a LTE](https://github.com/miromraz/google-pixel-4a-linux) · sunfish | BengalOS with Phosh | [All features](https://github.com/miromraz/google-pixel-4a-linux/blob/main/FEATURES.md) · [Stock comparison](https://github.com/miromraz/google-pixel-4a-linux/blob/main/STOCK.md) | [Camera coverage](https://github.com/miromraz/google-pixel-4a-linux#stock-camera-checklist) is 11/30 (36.7%). Rear preview can time out on restart. The full kernel series is still unpublished. |
 | [Planet Computers Gemini PDA](https://github.com/miromraz/gemini-pda-linux) · MT6797 | Debian | [All features](https://github.com/miromraz/gemini-pda-linux/blob/main/FEATURES.md) · [Stock comparison](https://github.com/miromraz/gemini-pda-linux/blob/main/STOCK.md) | Wi-Fi startup retry, charger warning on wake, no cellular service or cameras |
 
 The [packaging inventory](https://github.com/miromraz/bengalos-device-packaging) maps historical OBS outputs to source revisions. The [OBS inspection tool](https://github.com/miromraz/mobile-linux-tools) checks for newer source changes. The three kernel packages reviewed predate the recorded device builds.
