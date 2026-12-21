@@ -2,17 +2,17 @@
 
 The Galaxy A52 and Pixel 4a run BengalOS. The Gemini PDA runs Debian. Each starts Linux through U-Boot after the original bootloader.
 
-On 20 December the Pixel 4a booted Linux 7.4-rc7 from RAM, resumed from one suspend-to-idle cycle and returned to its usual kernel on reboot. The Galaxy A52 booted n10 through a new U-Boot build. The [19 December QEMU results](verification/arm64-boot.md) cover all three ports. See the [default kernels](#kernel-and-userspace) below.
+On 21 December all three devices booted Linux 7.4 as their [default kernel](#kernel-and-userspace). The Pixel 4a kept 7.2.8 as its fallback.
 
 ## Device guides
 
 Start with the exact model. Each guide lists hardware results, open problems and recovery limits. These are development systems. None has a complete, verified public installer yet.
 
-| Device | Tested system | Important limitations |
-| --- | --- | --- |
-| [Samsung Galaxy A52 4G](https://github.com/miromraz/samsung-galaxy-a52-linux) · SM-A525F, a52q | BengalOS with Phosh | GPU faults after resume, unreliable camera startup and USB host issues |
-| [Google Pixel 4a LTE](https://github.com/miromraz/google-pixel-4a-linux) · sunfish | BengalOS with Phosh | Camera restart timeouts and incomplete publication of the current kernel |
-| [Planet Computers Gemini PDA](https://github.com/miromraz/gemini-pda-linux) · MT6797 | Debian | Wi-Fi driver crash on next75, no working cellular service or cameras |
+| Device | Tested system | Support | Important limitations |
+| --- | --- | --- | --- |
+| [Samsung Galaxy A52 4G](https://github.com/miromraz/samsung-galaxy-a52-linux) · SM-A525F, a52q | BengalOS with Phosh | [All features](https://github.com/miromraz/samsung-galaxy-a52-linux/blob/master/FEATURES.md) · [Stock comparison](https://github.com/miromraz/samsung-galaxy-a52-linux/blob/master/STOCK.md) | Inactive dm-verity, earlier GPU resume faults and USB host issues |
+| [Google Pixel 4a LTE](https://github.com/miromraz/google-pixel-4a-linux) · sunfish | BengalOS with Phosh | [All features](https://github.com/miromraz/google-pixel-4a-linux/blob/main/FEATURES.md) · [Stock comparison](https://github.com/miromraz/google-pixel-4a-linux/blob/main/STOCK.md) | Camera restart timeouts and incomplete publication of the current kernel |
+| [Planet Computers Gemini PDA](https://github.com/miromraz/gemini-pda-linux) · MT6797 | Debian | [All features](https://github.com/miromraz/gemini-pda-linux/blob/main/FEATURES.md) · [Stock comparison](https://github.com/miromraz/gemini-pda-linux/blob/main/STOCK.md) | Wi-Fi startup retry, charger warning on wake, no cellular service or cameras |
 
 The [packaging inventory](https://github.com/miromraz/bengalos-device-packaging) maps historical OBS outputs to source revisions. The [OBS inspection tool](https://github.com/miromraz/mobile-linux-tools) checks for newer source changes. The three kernel packages reviewed predate the recorded device builds.
 
@@ -32,15 +32,15 @@ The [U-Boot repository](https://github.com/miromraz/u-boot) keeps historical bra
 
 ## Kernel and userspace
 
-The [kernel repository](https://github.com/miromraz/linux) contains multiple generations of work. These are the defaults verified on 20 December. The Pixel’s temporary 7.4-rc7 boot left its default unchanged.
+The [kernel repository](https://github.com/miromraz/linux) contains multiple generations of work. These are the defaults verified on 21 December.
 
 | Device | Running kernel | Public material |
 | --- | --- | --- |
-| Gemini PDA | `7.1.3-mt6797-next75` | [next75 source](https://github.com/miromraz/linux/tree/d8129aa8de8c43bf5c98d99f645a5bbb6df934ed) |
-| Galaxy A52 4G | `7.3.0-rc5-sm7125-n10` | [n10 source](https://github.com/miromraz/linux/tree/3fd252ea85cc9fdb126367d64ae740c40f4e0c78) and [bring-up notes](https://github.com/miromraz/samsung-galaxy-a52-linux) |
-| Pixel 4a | `7.2.8-sm7150-sunfish-integ5h` (fallback `integ5g`) | [Audio changes on the earlier public base](https://github.com/miromraz/linux/tree/9c553ca1bce34972a19b331c616c7393a3c0204b), [Mobian port](https://github.com/miromraz/mobian-pixel4a-port) and [Hey Tux](https://github.com/miromraz/heytux) |
+| Gemini PDA | `7.4.0-mt6797-review6` | [7.1.3 next75 fallback source](https://github.com/miromraz/linux/tree/d8129aa8de8c43bf5c98d99f645a5bbb6df934ed) |
+| Galaxy A52 4G | `7.4.0-sm7125-a52q-review6` | [7.3.0-rc5 n10 fallback source](https://github.com/miromraz/linux/tree/3fd252ea85cc9fdb126367d64ae740c40f4e0c78) and [bring-up notes](https://github.com/miromraz/samsung-galaxy-a52-linux) |
+| Pixel 4a | `7.4.0-sm7150-sunfish-review6` (fallback `7.2.8-sm7150-sunfish-integ5h`) | [Audio changes on the earlier public base](https://github.com/miromraz/linux/tree/9c553ca1bce34972a19b331c616c7393a3c0204b), [Mobian port](https://github.com/miromraz/mobian-pixel4a-port) and [Hey Tux](https://github.com/miromraz/heytux) |
 
-The Gemini and A52 branches preserve the source histories associated with the running builds. The A52 tree matches the recorded build tree. These development histories include automated commits and require authorship and sign-off review before upstream submission.
+The Gemini and A52 branches preserve the fallback kernels. The A52 tree matches the recorded n10 build tree. Neither link reproduces the installed review6 system. These development histories include automated commits and require authorship and sign-off review before upstream submission.
 
 The Pixel audio branch contains six patches from the earlier integ5c build applied to the [earlier public base](https://github.com/miromraz/linux/commit/56319b1e6c12cecd49de033852b0e0f15fccb1f3). Independent patch application produced identical file hashes. This combination has not been built or booted. The rest of the Pixel kernel series, including experimental camera work, and the current distribution recipes and userspace changes remain under review.
 
