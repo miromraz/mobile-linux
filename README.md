@@ -12,7 +12,7 @@ Start with the exact model. Each guide lists hardware results, open problems and
 | --- | --- | --- | --- |
 | [Samsung Galaxy A52 4G](https://github.com/miromraz/samsung-galaxy-a52-linux) · SM-A525F, a52q | BengalOS with Phosh | [All features](https://github.com/miromraz/samsung-galaxy-a52-linux/blob/master/FEATURES.md) · [Stock comparison](https://github.com/miromraz/samsung-galaxy-a52-linux/blob/master/STOCK.md) | Inactive dm-verity, earlier GPU resume faults and USB host issues |
 | [Google Pixel 4a LTE](https://github.com/miromraz/google-pixel-4a-linux) · sunfish | BengalOS with Phosh | [All features](https://github.com/miromraz/google-pixel-4a-linux/blob/main/FEATURES.md) · [Stock comparison](https://github.com/miromraz/google-pixel-4a-linux/blob/main/STOCK.md) | [Camera coverage](https://github.com/miromraz/google-pixel-4a-linux#stock-camera-checklist) is 11/30 (36.7%). Rear preview can time out on restart. Camera build v8q fixed rear focus on a stationary, torch-lit board. Moving subjects remain untested. The full kernel series is still unpublished. |
-| [Planet Computers Gemini PDA](https://github.com/miromraz/gemini-pda-linux) · MT6797 | Debian | [All features](https://github.com/miromraz/gemini-pda-linux/blob/main/FEATURES.md) · [Stock comparison](https://github.com/miromraz/gemini-pda-linux/blob/main/STOCK.md) | Wi-Fi startup retry, charger warning on wake, no cellular service or cameras |
+| [Planet Computers Gemini PDA](https://github.com/miromraz/gemini-pda-linux) · MT6797 | Debian | [All features](https://github.com/miromraz/gemini-pda-linux/blob/main/FEATURES.md) · [Stock comparison](https://github.com/miromraz/gemini-pda-linux/blob/main/STOCK.md) | No cellular service. The internal camera streams but has only been tried in the dark |
 
 The [packaging inventory](https://github.com/miromraz/bengalos-device-packaging) maps historical OBS outputs to source revisions. The [OBS inspection tool](https://github.com/miromraz/mobile-linux-tools) checks for newer source changes. The three kernel packages reviewed predate the recorded device builds.
 
@@ -36,11 +36,11 @@ The [kernel repository](https://github.com/miromraz/linux) contains multiple gen
 
 | Device | Running kernel | Public material |
 | --- | --- | --- |
-| Gemini PDA | `7.4.0-mt6797-review6` | [7.1.3 next75 fallback source](https://github.com/miromraz/linux/tree/d8129aa8de8c43bf5c98d99f645a5bbb6df934ed) |
+| Gemini PDA | `7.4.0-mt6797-g15` | [7.1.3 next75 fallback source](https://github.com/miromraz/linux/tree/d8129aa8de8c43bf5c98d99f645a5bbb6df934ed) |
 | Galaxy A52 4G | `7.4.0-sm7125-a52q-review6` | [7.3.0-rc5 n10 fallback source](https://github.com/miromraz/linux/tree/3fd252ea85cc9fdb126367d64ae740c40f4e0c78) and [bring-up notes](https://github.com/miromraz/samsung-galaxy-a52-linux) |
 | Pixel 4a | `7.4.0-sm7150-sunfish-review6` (fallback `7.2.8-sm7150-sunfish-integ5h`) | [Audio changes on the earlier public base](https://github.com/miromraz/linux/tree/9c553ca1bce34972a19b331c616c7393a3c0204b), [Mobian port](https://github.com/miromraz/mobian-pixel4a-port) and [Hey Tux](https://github.com/miromraz/heytux) |
 
-The Gemini and A52 branches preserve the fallback kernels. The A52 tree matches the recorded n10 build tree. Neither link reproduces the installed review6 system. These development histories include automated commits and require authorship and sign-off review before upstream submission.
+The Gemini and A52 branches preserve the fallback kernels. The A52 tree matches the recorded n10 build tree. Neither link reproduces the installed systems. The source of the Gemini’s g15 is not published yet. These development histories include automated commits and require authorship and sign-off review before upstream submission.
 
 The Pixel audio branch contains six patches from the earlier integ5c build applied to the [earlier public base](https://github.com/miromraz/linux/commit/56319b1e6c12cecd49de033852b0e0f15fccb1f3). Independent patch application produced identical file hashes. This combination has not been built or booted. The rest of the Pixel kernel series, including experimental camera work, and the current distribution recipes and userspace changes remain under review.
 
